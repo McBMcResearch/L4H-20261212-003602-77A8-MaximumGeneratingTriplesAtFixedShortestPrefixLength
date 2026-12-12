@@ -24,6 +24,30 @@
           "value": "这个猜想确定固定每个最短长度后能获得的生成中间长度个数的最大值，并给出最短长度为偶数和奇数时各自的公式。"
         }
       },
+      "review": {
+        "boundary_cases": "The shortest length two is included, both endpoint middle lengths are excluded, and the first degree in the maximum is the shortest length plus two. The last prefix position is in the reflected branch.",
+        "correspondence": {
+          "conclusion": "For each permitted shortest length, the proposed value bounds the count at every eligible degree and equals it at some eligible degree.",
+          "correspondence": "The Lean subtype corresponds bijectively to the source set of middle lengths. The parity test gives the stated value and the two final conjuncts express its maximum property.",
+          "definitions": "Equation One gives the initial-segment reflection. Subtracting one from positions transfers it to Fin. Equality of subgroup closure with the full permutation group implements the generation condition.",
+          "hypotheses": "The shortest length is at least two and the three lengths are strictly increasing up to the degree. The degree domain begins at the shortest length plus two.",
+          "reviewer": "site-review-1jToVG7KBQ4iO_F04QcDy8ZQ1y-OMxYY7AMpUshAGks",
+          "scope": "This covers the numbered conjecture and the original reversal definition. The cited classifications settle the two smallest lengths. The same paper separately numbers Conjectures One through Four.",
+          "source_statement": "Conjecture Five on page seventeen predicts the largest count of generating middle lengths over eligible degrees at every fixed shortest length, with separate even and odd values."
+        },
+        "dependencies": "The paper supplies the definitions and statement. The target imports Mathlib for finite indices, permutations, subgroup closure, arithmetic and cardinality.",
+        "domains": "The inequalities make all relevant integer lengths and degrees natural. The middle lengths are the qualifying values in the finite interval represented by Fin.",
+        "evidence": {
+          "audit_sha256": "2e8a49c52827ba5c7a7f619f61d4c246ba3c521de5c86388aa12a0df8de1429f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cbb062082a69e77d114e6005e8cec7ed3dad6d1c47c62c1f1be3ed8f07cb7f06"
+        },
+        "nonvacuity": "Every admitted shortest length has allowed degrees. The target independently requires an equality witness for each length and places no experimental cutoff on that degree.",
+        "preparer": "site-publication-8a09775b26a38c2891677113dfbca7124772cd57",
+        "reviewer": "site-review-1jToVG7KBQ4iO_F04QcDy8ZQ1y-OMxYY7AMpUshAGks",
+        "source_sha256": "6eb71fd6848031aa66ea92e5b3e23ba148a99d80f4953f9bc4c4c4583b4ccc65",
+        "target_digest": "71d4674f0523db9a41610ced5d1fcf2b757a3737a42daa9412bb64c34dcac252"
+      },
       "source": {
         "authors": [
           "Saúl A. Blanco",
@@ -38,7 +62,7 @@
         "revision": "8a09775b26a38c2891677113dfbca7124772cd57",
         "sha256": "6eb71fd6848031aa66ea92e5b3e23ba148a99d80f4953f9bc4c4c4583b4ccc65"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "71d4674f0523db9a41610ced5d1fcf2b757a3737a42daa9412bb64c34dcac252"
     }
   }

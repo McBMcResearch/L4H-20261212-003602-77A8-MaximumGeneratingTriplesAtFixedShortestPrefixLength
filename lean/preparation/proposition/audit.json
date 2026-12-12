@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Position one maps to index zero and position n maps to index n minus one. Both are included in the underlying set.",
+      "clause": "domains-and-indexing",
+      "conclusion": "Relabeling transports the full permutation group and subgroup generation. The integer and natural-number descriptions have the same admissible lengths.",
+      "definitions": "The one-based position j corresponds to the Fin n value j minus one. The bijection identifies the symmetric group on the source set with all permutations of Fin n.",
+      "dependencies": "The paper defines the reversal in Equation One and specifies the underlying set on page five. Mathlib supplies the finite index and permutation types.",
+      "hypotheses": "The shortest length is at least two and is strictly below the middle length, which is strictly below the degree. These restrictions allow the natural-number representation.",
+      "nonvacuity": "The first eligible degree for any shortest length is that length plus two. Every eligible degree gives a nonempty permutation domain.",
+      "quantifiers": "The source uses integers for degrees and reversal lengths. Every such variable in an admissible triple is positive by the order conditions.",
+      "scope_and_credit": "The underlying set and permutation group are those used by Blanco, Golubyatnikov, Konstantinova, Maslova, and Nikiforov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last prefix position is reflected to the first. The next position is fixed when it exists. A full-length reversal acts on the whole underlying set.",
+      "clause": "prefix-reversal",
+      "conclusion": "The reflection maps the prefix to itself and applying it twice recovers the index. The fixed branch also has this property, so the local construction produces a permutation.",
+      "definitions": "Under zero-based indexing the reflected image has value length minus one minus the index. The other branch keeps the index fixed.",
+      "dependencies": "Equation One gives the source reflection. The Lean constructor uses a checked index range and an involution proof based on natural arithmetic.",
+      "hypotheses": "The source length is at least two and at most the degree. The constructor needs the upper bound and is invoked only at lengths satisfying both conditions.",
+      "nonvacuity": "All three lengths used in the count are at least two. The full-length case and each strict sublength have explicit proofs of the upper bound.",
+      "quantifiers": "For every degree and each length occurring in the conjecture, the definition determines the image of every position.",
+      "scope_and_credit": "The authors define this action on page two. All three occurrences in Conjecture Five use this same definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint lengths are excluded from the middle-length interval. The cardinality can be zero if no candidate passes the generation predicate.",
+      "clause": "count-generating-middle-lengths",
+      "conclusion": "Equality with the top subgroup expresses generation of the whole symmetric group. Each eligible middle length is counted once.",
+      "definitions": "Nat.card counts the finite subtype. The subgroup closure of the set of the full, middle, and shortest reversals is the subgroup they generate.",
+      "dependencies": "The count uses the three reversals from Equation One, the subgroup closure and finite subtype cardinality. The existential inequality proof introduces no multiplicity.",
+      "hypotheses": "The subtype requires the shortest length to be strictly below the middle length. Fin supplies the strict inequality between middle length and degree.",
+      "nonvacuity": "At the first allowed degree there is one candidate length, one greater than the shortest. The generation predicate still determines whether it contributes.",
+      "quantifiers": "For each shortest length and degree, the subtype ranges over every middle length in Fin n and tests its admissibility and generation.",
+      "scope_and_credit": "This is the set of middle lengths introduced by the five authors in Conjecture Five. The count fixes both the shortest length and the degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length two is the first even case and claims a value of three. Length three is the first odd case and claims a value of two.",
+      "clause": "parity-and-maximum-domain",
+      "conclusion": "The two values match the source display. The odd branch uses the exact integer half because the numerator is even for odd shortest lengths.",
+      "definitions": "Remainder zero on division by two selects the even value of the shortest length plus one. The odd case divides the whole sum by two.",
+      "dependencies": "The cases follow the display in Conjecture Five and are expressed with natural-number remainder and division.",
+      "hypotheses": "The lower bound on shortest length is inclusive. Both conjuncts restrict the degree to be strictly greater than that length plus one.",
+      "nonvacuity": "Both parity classes contain eligible shortest lengths. Each such length has allowed degrees, with attainment asserted separately.",
+      "quantifiers": "For every natural shortest length at least two, the target fixes the candidate value before it quantifies over eligible degrees.",
+      "scope_and_credit": "The parity formula is the authors’ conjecture on page seventeen. Their first and third theorems settle the two smallest lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal comparison starts at shortest length plus two. A degree equal to shortest length plus one is outside its domain.",
+      "clause": "upper-bound-for-every-degree",
+      "conclusion": "At each eligible degree the count must be at most the stated value. This gives the upper-bound obligation of the maximum.",
+      "definitions": "The comparison uses the finite count of generating middle lengths and the candidate value fixed by the parity of the shortest length.",
+      "dependencies": "The inequality uses the same finite count and parity value as the attainment clause and imposes a separate proof obligation.",
+      "hypotheses": "The degree hypothesis explicitly requires the degree to exceed the shortest length plus one.",
+      "nonvacuity": "Arbitrarily large degrees are eligible for any fixed admissible shortest length. The bound applies even when the count is zero.",
+      "quantifiers": "For each fixed eligible shortest length the first conjunct ranges over every natural degree satisfying the source restriction.",
+      "scope_and_credit": "This is the universal-bound part of the five authors’ maximum assertion. The shortest length is held fixed throughout the comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first permitted degree only one middle length is possible. The proposed value is always at least two, so any witness must occur later.",
+      "clause": "attainment-at-an-admissible-degree",
+      "conclusion": "The count equals the candidate value at the witness degree. In conjunction with the bound this characterizes the exact maximum.",
+      "definitions": "The witness uses the same degree domain, finite count, and parity value as the universal comparison.",
+      "dependencies": "The existential obligation follows from the maximum in Conjecture Five and uses the local count and the parity formula.",
+      "hypotheses": "The witness must exceed the shortest length plus one. This restriction and the equality are conjoined within the existential.",
+      "nonvacuity": "For each length the assertion requires an actual admissible degree with equality. The original classifications give degree seven for the two smallest lengths.",
+      "quantifiers": "For every eligible shortest length the second conjunct requires some degree, and the witness may depend on the shortest length.",
+      "scope_and_credit": "This is the attainment part of the authors’ conjecture, with the degree allowed to vary with the fixed shortest length.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cbb062082a69e77d114e6005e8cec7ed3dad6d1c47c62c1f1be3ed8f07cb7f06",
+  "repository": "lean4human/L4H-20261212-003602-77A8-MaximumGeneratingTriplesAtFixedShortestPrefixLength",
+  "reviewer_operation": "site-review-1jToVG7KBQ4iO_F04QcDy8ZQ1y-OMxYY7AMpUshAGks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation One, the domain conventions and Conjecture Five account for every mathematical component of the frozen manuscript. The target uses the same reflection, the same middle lengths, and the same full-group generation condition. The outer hypothesis preserves all admissible shortest lengths and the parity test preserves both proposed values. The final conjuncts enforce the bound at every allowed degree and attainment at an allowed degree for the same fixed shortest length. The paper identifies Conjecture Five as a question for future research.",
+  "source_digest": "6eb71fd6848031aa66ea92e5b3e23ba148a99d80f4953f9bc4c4c4583b4ccc65",
+  "target_id": "proposition"
+}
